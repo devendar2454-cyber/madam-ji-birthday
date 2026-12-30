@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fde8f1">
+<title>Happy Birthday Madam Ji 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#c94f83;--deep:#713b58;--pale:#fde8f1;--soft:#ffe1ed;--white:#fffdfd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#fff8fb 0,#fce5ef 45%,#f7ddec 100%);font-family:'Nunito',system-ui,sans-serif;color:var(--deep);overflow-x:hidden}
+body:before,body:after{content:"♡";position:fixed;color:#e7cbd8;font-size:76px;z-index:0;pointer-events:none;line-height:1}
+body:before{right:25px;top:8px;transform:rotate(18deg)}body:after{left:20px;bottom:8px;opacity:.45;transform:rotate(-18deg)}
+.page{display:none;min-height:100svh;padding:34px 18px;position:relative;z-index:1;align-items:center;justify-content:center}
+.page.active{display:flex;animation:appear .55s ease both}
+.panel{width:min(100%,900px);min-height:min(calc(100svh - 70px),1200px);background:rgba(255,253,253,.94);border-radius:64px;padding:clamp(28px,6vw,78px) clamp(20px,6vw,66px);box-shadow:0 25px 80px #c85d8b20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(16px,3vw,30px)}
+.eyebrow{background:#ffe0ec;color:#bd4d7d;border-radius:99px;padding:13px 30px;font-size:clamp(13px,2.5vw,25px);font-weight:900;letter-spacing:3px;text-transform:uppercase}
+.cake{font-size:clamp(76px,14vw,132px);line-height:1.1;filter:drop-shadow(0 8px 8px #d88aa533)}
+h1{font-size:clamp(42px,8.5vw,80px);line-height:1.12;color:var(--pink);margin:0;font-weight:900;letter-spacing:-2px}
+h2{font-size:clamp(26px,4.5vw,46px);line-height:1.2;color:#69364f;margin:0;font-weight:900}
+p{font-size:clamp(18px,3.5vw,34px);line-height:1.65;margin:0;max-width:780px;color:#895b74;font-weight:600}
+.question{margin-top:8px}
+.rule{height:7px;width:136px;border-radius:10px;background:#f5a2c5;margin:8px 0}
+.buttons{display:flex;gap:28px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:20px}
+button{border:0;cursor:pointer;font:900 clamp(18px,3vw,30px) 'Nunito',sans-serif;border-radius:100px;padding:23px 55px;min-width:190px;transition:transform .2s,box-shadow .2s,background .2s}
+button:active{transform:scale(.96)}
+.yes{color:white;background:linear-gradient(135deg,#f078a9,#d94c89);box-shadow:0 16px 32px #d94c8940}
+.no{color:#bd4d7d;background:#ffe4ef}
+.foot{font-size:clamp(15px,2.5vw,25px);color:#bd8aa4;margin-top:12px}
+.answer{min-height:42px;color:var(--pink);font-size:clamp(17px,3vw,26px);font-weight:800}
+.next{display:none;margin-top:5px;background:#f5a2c5;color:white;min-width:150px;padding:16px 34px}
+.next.show{display:block;animation:pulse 1.2s infinite}
+.balloons{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;max-width:620px;margin:15px 0}
+.balloon{width:76px;height:94px;min-width:0;padding:0;border-radius:50% 50% 46% 46%;position:relative;background:radial-gradient(circle at 28% 25%,#ffffffc9 0 8%,transparent 9%),var(--c);box-shadow:inset -8px -9px 14px #00000012;animation:float 2s ease-in-out infinite alternate}
+.balloon:after{content:"";position:absolute;left:50%;top:100%;height:30px;border-left:1px solid #c99aaf}
+.balloon.popped{visibility:hidden;pointer-events:none}
+.gift{font-size:clamp(100px,18vw,170px);padding:0;min-width:0;background:none;box-shadow:none;animation:pulse 1.3s infinite}
+.letter{display:none;text-align:left;background:#fff0f6;border:1px solid #f7d1e1;border-radius:28px;padding:clamp(22px,5vw,42px);font-size:clamp(17px,2.8vw,24px);line-height:1.8;color:#74415c;max-width:700px;box-shadow:0 16px 45px #c85d8b18}
+.float-heart{position:fixed;bottom:-40px;z-index:0;pointer-events:none;opacity:.35;animation:rise linear forwards}
+.spark{position:fixed;z-index:5;pointer-events:none;animation:sparkle 1.5s ease-out forwards}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes float{to{transform:translateY(-13px) rotate(4deg)}}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+@keyframes sparkle{to{transform:translate(var(--x),var(--y)) rotate(260deg);opacity:0}}
+@media(max-width:560px){.page{padding:15px 10px}.panel{min-height:calc(100svh - 30px);border-radius:38px;padding:30px 19px;gap:18px}.eyebrow{letter-spacing:1.5px;padding:12px 18px}button{min-width:145px;padding:18px 28px}.buttons{gap:13px}.balloon{width:60px;height:78px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section class="page active" id="page0">
+ <main class="panel">
+  <div class="eyebrow">A LITTLE SURPRISE FOR YOU ✨</div>
+  <div class="cake">🎂</div>
+  <h1>Happy Birthday,<br>Madam Ji! 💗</h1>
+  <p>Aaj ka din special hai, kyunki aaj ek special insaan ka birthday hai!<br>Hope tumhara din smiles, cake aur lots of happiness se bhara ho. 🌷</p>
+  <div class="rule"></div>
+  <h2 class="question">Ek chhota sa question hai... 🥺</h2>
+  <p>Kya tum meri forever wali best friend rahogi?</p>
+  <div class="buttons">
+   <button class="yes" id="yes">YES! 💖</button>
+   <button class="no" id="no">NO 🙈</button>
+  </div>
+  <div class="answer" id="answer" aria-live="polite"></div>
+  <div class="foot">Made with lots of friendship &amp; good wishes ♡</div>
+ </main>
+</section>
+<section class="page" id="page1">
+ <main class="panel">
+  <div class="eyebrow">A LITTLE FRIENDSHIP MAGIC ✨</div>
+  <h1>Yayyy! 💖</h1>
+  <h2>Forever best friends, Madam Ji! 🫶</h2>
+  <p>Ab ek chhota sa game ho jaye? Neeche diye gaye saare balloons pop karo. Har balloon mein tumhare liye ek sweet message hai. 🎈</p>
+  <div class="balloons" id="balloons"></div>
+  <p class="answer" id="balloonMessage">Pop all the balloons, Madam Ji! 🎈</p>
+  <button class="next" id="balloonNext">Next ➜</button>
+ </main>
+</section>
+<section class="page" id="page2">
+ <main class="panel">
+  <div class="eyebrow">JUST FOR YOU 💝</div>
+  <h1>One last thing...</h1>
+  <h2>Your little gift is waiting! 🎁</h2>
+  <button class="gift" id="gift" aria-label="Open your gift">🎁</button>
+  <div class="letter" id="letter">
+   <strong>My dearest Madam Ji,</strong><br><br>
+   Thank you for walking into my life. With you, even silly talks become memories and bad days feel lighter. I hope every wish of yours comes true and that smile never fades. Here’s to many more years of fighting, laughing and sticking together.<br><br>
+   <strong>Happy Birthday! 🎂💝<br>Your best friend</strong>
+  </div>
+ </main>
+</section>
+<script>
+const pages=[...document.querySelectorAll('.page')];let current=0;
+function showPage(n){pages[current].classList.remove('active');current=n;pages[current].classList.add('active');window.scrollTo({top:0,behavior:'smooth'});confetti(22)}
+function confetti(count=28){const icons=['💖','✨','🌸','💝','🎉'];for(let i=0;i<count;i++){const el=document.createElement('span');el.className='spark';el.textContent=icons[i%icons.length];el.style.left='50%';el.style.top='50%';el.style.setProperty('--x',(Math.random()-.5)*innerWidth+'px');el.style.setProperty('--y',(Math.random()-.5)*innerHeight+'px');document.body.appendChild(el);setTimeout(()=>el.remove(),1600)}}
+document.getElementById('yes').addEventListener('click',()=>{document.getElementById('answer').textContent='Yayyy! I knew it! Best friends forever! 🥹💗';document.querySelector('.buttons').style.display='none';const b=document.createElement('button');b.className='next show';b.textContent='Next ➜';b.onclick=()=>showPage(1);document.querySelector('#page0 .panel').insertBefore(b,document.querySelector('.foot'));confetti(55)});
+const no=document.getElementById('no');let noCount=0;
+function moveNo(e){if(e)e.preventDefault();const w=no.offsetWidth,h=no.offsetHeight;no.style.position='fixed';no.style.zIndex='10';no.style.left=Math.max(8,Math.random()*(innerWidth-w-16))+'px';no.style.top=Math.max(8,Math.random()*(innerHeight-h-16))+'px';document.getElementById('answer').textContent=['Hehe, try again! 🙈','Oops! NO is too shy 😜','Only YES is accepted today! 💖'][noCount++%3]}
+no.addEventListener('pointerenter',moveNo);no.addEventListener('click',moveNo);
+const messages=['Your smile makes every day brighter! 😊','You are one of a kind. 💗','You make ordinary moments special. ✨','You are an amazing friend! 🫶','Keep shining, Madam Ji! 🌷'];
+let remaining=messages.length;
+messages.forEach((message,i)=>{const b=document.createElement('button');b.className='balloon';b.style.setProperty('--c',['#ff8ab6','#ffd1a8','#b8dff2','#c8e8c5','#d9c4f5'][i]);b.setAttribute('aria-label','Pop balloon '+(i+1));b.addEventListener('click',()=>{if(b.classList.contains('popped'))return;b.classList.add('popped');document.getElementById('balloonMessage').textContent=message;remaining--;confetti(12);if(remaining===0)document.getElementById('balloonNext').classList.add('show')});document.getElementById('balloons').appendChild(b)});
+document.getElementById('balloonNext').addEventListener('click',()=>showPage(2));
+document.getElementById('gift').addEventListener('click',()=>{document.getElementById('gift').style.display='none';document.getElementById('letter').style.display='block';confetti(65)});
+for(let i=0;i<12;i++){const h=document.createElement('span');h.className='float-heart';h.textContent=['♡','💗','✨'][i%3];h.style.left=Math.random()*100+'%';h.style.fontSize=(18+Math.random()*25)+'px';h.style.animationDuration=(8+Math.random()*8)+'s';h.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(h)}
+</script>
+</body>
+</html>
